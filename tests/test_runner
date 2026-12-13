@@ -1,0 +1,16 @@
+import unittest
+
+from inmemory_columnar_db.columnar_storage import ColumnarStorage
+
+class TestColumnarStorage(unittest.TestCase):
+    def setUp(self):
+        self.storage = ColumnarStorage()
+
+    def test_insert_and_retrieve(self):
+        self.storage.insert('column1', [1, 2, 3])
+        self.storage.insert('column2', [4, 5, 6])
+        self.assertListEqual(self.storage.retrieve('column1'), [1, 2, 3])
+        self.assertListEqual(self.storage.retrieve('column2'), [4, 5, 6])
+
+if __name__ == '__main__':
+    unittest.main()

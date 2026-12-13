@@ -1,0 +1,8 @@
+import columnar_storage
+
+if __name__ == '__main__':
+    storage = columnar_storage.ColumnarStorage()
+    storage.insert('column1', [1, 2, 3])
+    storage.insert('column2', [4, 5, 6])
+    print(storage.retrieve('column1'))
+    print(storage.retrieve('column2'))
